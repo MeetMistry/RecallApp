@@ -15,7 +15,7 @@
 ### Gotchas Hit (Blog Gold)
 1. **Plural command:** `android skill` fails — the right subcommand is `android skills add <skill> --project=.`.
 2. **Wrong target folder on a fresh repo:** Because `RecallApp` had no `.claude/` folder yet, `android skills add jetpack-compose-performance --project=.` dropped the 10 files into `.agents/skills/`, which Claude Code doesn't scan.
-    - *Fix:* Moved to `.claude/skills/` and removed `.agents/`. Pass `--agent=claude` explicitly on future installs (`android skills add --agent=claude litert-lm --project=.`).
+    - *Fix:* Moved to `.claude/skills/` and removed `.agents/`. Pass `--agent=claude-code` explicitly on future installs (`android skills add --agent=claude-code litert-lm --project=.`).
 3. **Separate Git identity for blog repos:** Used `git config --local` (and `includeIf` pointing to a non-dot `~/gitconfig-personal` file so OS file explorers don't block creating a dotfile).
 4. **S24 FE / Gemini Nano expectation gap:** Checked official device support *before* writing code so the architecture starts with an `AiEngine` interface instead of hardcoding Gemini Nano.
 
